@@ -1,0 +1,24 @@
+Router>enable
+Router#config t
+Enter configuration commands, one per line. End with CNTL/Z.
+Router(config)#hostname ABR1
+ABR1(config)#interface g0/1
+ABR1(config-if)#ip address 20.15.255.254 255.240.0.0
+ABR1(config-if)#no shutdown
+ABR1(config-if)#interface g0/2/0
+ABR1(config-if)#ip address 192.168.1.1 255.255.255.240
+ABR1(config-if)#no shutdown
+ABR1(config)#interface loopback 0
+ABR1(config-if)#ip address 1.1.1.1 255.255.255.255
+ABR1(config-if)#router ospf 1
+ABR1(config-router)#network 20.0.0.0 0.15.255.255 area 1
+ABR1(config-router)#network 192.168.1.0 0.0.0.15 area 0
+ABR1(config-router)#network 1.1.1.1 0.0.0.0 area 0
+ABR1(config-router)#auto-cost reference-bandwidth 100000
+ABR1(config-router)#passive-interface l0
+ABR1(config-router)#passive-interface g0/1
+ABR1(config-router)#end
+ABR1#write
+Building configuration...
+[OK]
+ABR1#
